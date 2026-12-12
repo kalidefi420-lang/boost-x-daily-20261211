@@ -48,6 +48,9 @@ function checkPosts(posts: string[]): void {
   if (handles.size !== 1) {
     throw new Error("every post must come from one X account");
   }
+  if (handles.has("makefunai")) {
+    throw new Error("posts must be the entrant's own, never @makefunai's");
+  }
 }
 
 const posts = loadPosts();
